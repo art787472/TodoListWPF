@@ -1,0 +1,36 @@
+<UserControl x:Class="TodoListWPF.EditableTextControl"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:local="clr-namespace:TodoListWPF"
+             
+            mc:Ignorable="d" 
+            d:DesignHeight="50" d:DesignWidth="300">
+    <UserControl.Resources>
+        <local:EditStateConverter x:Key="editStateConverter" />
+        <local:InverseEditConverter x:Key="inverseEditConverter" />
+
+    </UserControl.Resources>
+   <Grid>
+       <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="*"/>
+           <ColumnDefinition Width="Auto"/>
+       </Grid.ColumnDefinitions>
+
+       <!-- Read Mode -->
+       <TextBlock x:Name="TextLabel" Visibility="{Binding Path=IsEditting, Converter={StaticResource inverseEditConverter}}" Text="{Binding TodoText}" VerticalAlignment="Center" Margin="5" FontSize="16"/>
+       
+       <!-- Edit Mode -->
+        <TextBox x:Name="EditBox" Grid.Column="0" Text="{Binding TodoText}" Visibility="{Binding IsEditting, Converter={StaticResource editStateConverter}}" VerticalAlignment="Center" Margin="5" FontSize="16"/>
+
+       <!-- Read Mode Action -->
+        <Button x:Name="EditBtn" Grid.Column="1" Click="EditBtn_Click" Command="{Binding EditTextCommand}" CommandParameter="{Binding}"  Visibility="{Binding Path=IsEditting, Converter={StaticResource inverseEditConverter}}" Margin="5,0,0,0" Padding="8,2" Background="Transparent" BorderThickness="0">✏️</Button>
+
+       <!-- Edit Mode Actions -->
+        <StackPanel x:Name="EditActionsPanel" Grid.Column="1" Orientation="Horizontal" Visibility="{Binding Path=IsEditting, Converter={StaticResource editStateConverter}}">
+            <Button x:Name="ConfirmBtn" Click="ConfirmBtn_Click" Command="{Binding ConfirmEditCommand}" CommandParameter="{Binding}" Margin="5,0,0,0" Padding="8,2" Background="Transparent" BorderThickness="0">✔️</Button>
+           <Button x:Name="CancelBtn" Click="ConfirmBtn_Click" Command="{Binding CancelCommand}" CommandParameter="{Binding}" Margin="5,0,5,0" Padding="8,2" Background="Transparent" BorderThickness="0">❎</Button>
+       </StackPanel>
+   </Grid>
+</UserControl>
